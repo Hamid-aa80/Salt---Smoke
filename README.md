@@ -506,8 +506,12 @@ It’s comfort food elevated to cinematic dining.
 ## Technologies Used
 ---
 
-- HTML
-- CSS
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- Python + Django
+- Relational Database (PostgreSQL / MySQL / SQLite3)
+- Node.js & Express
 - Visual Studio Code
 - Bootstrap V5
 - Google Fonts
@@ -736,14 +740,20 @@ Attribution is applied in two places:
 - Bootstrap 5.3
 - Font Awesome
 
-### Backend/API
+### Backend & Framework
 
-- Node.js
-- Express 5
-- SQLite3
-- body-parser
-- cors
-- dotenv
+- Python + Django
+- Node.js & Express 5 (REST API Server)
+
+### Relational Database
+
+- Relational Database: PostgreSQL or MySQL (recommended for production) / SQLite3 (for lightweight local development)
+
+### Additional Libraries & External APIs
+
+- REST API Client (`api-client.js`)
+- CORS, body-parser, dotenv
+- WOW.js & Animate.css for animations
 
 ### Testing
 
