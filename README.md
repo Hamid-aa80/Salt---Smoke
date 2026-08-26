@@ -14,6 +14,46 @@ npm start
 - App/API: `http://localhost:5000/api`
 - API docs: `http://localhost:5000/api/docs`
 
+### Django backend
+
+The project also includes a Python/Django backend with the same reservation,
+newsletter, menu, and health API contract:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 8000
+```
+
+The Django site is available at `http://localhost:8000/`; the admin panel is
+at `http://localhost:8000/admin/`. The existing HTML, CSS, and JavaScript
+frontend is served directly by Django, while the Node/Express server remains
+available for compatibility.
+
+#### Relational database configuration
+
+PostgreSQL is the recommended database for deployment. Copy `.env.example` to
+`.env`, create the `salt_smoke` database and user in PostgreSQL, then run:
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 8000
+```
+
+The Django settings read `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`,
+`DB_HOST`, and `DB_PORT`. MySQL/MariaDB is also supported by setting
+`DB_ENGINE=mysql` and installing `mysqlclient`:
+
+```bash
+pip install mysqlclient
+```
+
+If `DB_ENGINE` is omitted, SQLite is used as a zero-configuration local
+fallback.
+
 ## Table of Contents
 ---
 
