@@ -546,19 +546,38 @@ It’s comfort food elevated to cinematic dining.
 ## Technologies Used
 ---
 
-- HTML
-- CSS
+### Main technologies
+
+- HTML5 for semantic page structure and forms
+- CSS3 for responsive styling, layout, animation, and accessibility states
+- Vanilla JavaScript (ES modules) for menu filtering, validation, API requests,
+  reservation confirmation, and feedback interactions
+- Python 3 with Django for the server-rendered frontend, REST-style API, models,
+  migrations, and admin interface
+- Relational database: PostgreSQL is recommended for production; MySQL/MariaDB
+  is supported, with SQLite available as a zero-configuration local fallback
+
+### Additional libraries and external APIs
+
+- Bootstrap 5.3 for the responsive grid and UI components
+- Font Awesome for interface icons
+- Google Fonts (Pacifico) for branding typography
+- WOW.js for scroll animations
+- Django ORM and the PostgreSQL `psycopg` driver
+- Express 5, body-parser, cors, and dotenv for the existing Node-compatible API
+- SQLite3 for the existing Node API's local database
+- Playwright for browser-based regression testing
+- The application API is an internal REST-style API under `/api`; no third-party
+  business API is required
+
+### Supporting tools
+
 - Visual Studio Code
-- Bootstrap V5
-- Google Fonts
-- GitHub
+- GitHub and Git
 - Figma for wireframes
-- Adobe Firefly to generate photos
-- Adobe Express to resize images
-- FontAwesome
-- Favicon
-- Contrast Checker
-- TinyPNG to convert images to webp
+- Adobe Firefly and Adobe Express for image creation and resizing
+- W3C HTML/CSS validators, Lighthouse, and PageSpeed Insights
+- TinyPNG for image optimisation
 
 ## Testing
 ---
@@ -758,6 +777,8 @@ The project uses these external dependencies:
 - WOW.js
 - Express
 - SQLite3
+- Django
+- PostgreSQL (`psycopg`) and optional MySQL (`mysqlclient`)
 - Playwright
 
 Attribution is applied in two places:
@@ -778,9 +799,11 @@ Attribution is applied in two places:
 
 ### Backend/API
 
-- Node.js
-- Express 5
-- SQLite3
+- Python 3 and Django 5
+- Django ORM, migrations, and admin
+- PostgreSQL (recommended) or MySQL/MariaDB
+- SQLite fallback for local development
+- Node.js and Express 5 (compatibility API)
 - body-parser
 - cors
 - dotenv
