@@ -14,6 +14,46 @@ npm start
 - App/API: `http://localhost:5000/api`
 - API docs: `http://localhost:5000/api/docs`
 
+### Django backend
+
+The project also includes a Python/Django backend with the same reservation,
+newsletter, menu, and health API contract:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 8000
+```
+
+The Django site is available at `http://localhost:8000/`; the admin panel is
+at `http://localhost:8000/admin/`. The existing HTML, CSS, and JavaScript
+frontend is served directly by Django, while the Node/Express server remains
+available for compatibility.
+
+#### Relational database configuration
+
+PostgreSQL is the recommended database for deployment. Copy `.env.example` to
+`.env`, create the `salt_smoke` database and user in PostgreSQL, then run:
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 8000
+```
+
+The Django settings read `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`,
+`DB_HOST`, and `DB_PORT`. MySQL/MariaDB is also supported by setting
+`DB_ENGINE=mysql` and installing `mysqlclient`:
+
+```bash
+pip install mysqlclient
+```
+
+If `DB_ENGINE` is omitted, SQLite is used as a zero-configuration local
+fallback.
+
 ## Table of Contents
 ---
 
@@ -506,19 +546,38 @@ It’s comfort food elevated to cinematic dining.
 ## Technologies Used
 ---
 
-- HTML
-- CSS
+### Main technologies
+
+- HTML5 for semantic page structure and forms
+- CSS3 for responsive styling, layout, animation, and accessibility states
+- Vanilla JavaScript (ES modules) for menu filtering, validation, API requests,
+  reservation confirmation, and feedback interactions
+- Python 3 with Django for the server-rendered frontend, REST-style API, models,
+  migrations, and admin interface
+- Relational database: PostgreSQL is recommended for production; MySQL/MariaDB
+  is supported, with SQLite available as a zero-configuration local fallback
+
+### Additional libraries and external APIs
+
+- Bootstrap 5.3 for the responsive grid and UI components
+- Font Awesome for interface icons
+- Google Fonts (Pacifico) for branding typography
+- WOW.js for scroll animations
+- Django ORM and the PostgreSQL `psycopg` driver
+- Express 5, body-parser, cors, and dotenv for the existing Node-compatible API
+- SQLite3 for the existing Node API's local database
+- Playwright for browser-based regression testing
+- The application API is an internal REST-style API under `/api`; no third-party
+  business API is required
+
+### Supporting tools
+
 - Visual Studio Code
-- Bootstrap V5
-- Google Fonts
-- GitHub
+- GitHub and Git
 - Figma for wireframes
-- Adobe Firefly to generate photos
-- Adobe Express to resize images
-- FontAwesome
-- Favicon
-- Contrast Checker
-- TinyPNG to convert images to webp
+- Adobe Firefly and Adobe Express for image creation and resizing
+- W3C HTML/CSS validators, Lighthouse, and PageSpeed Insights
+- TinyPNG for image optimisation
 
 ## Testing
 ---
@@ -718,6 +777,8 @@ The project uses these external dependencies:
 - WOW.js
 - Express
 - SQLite3
+- Django
+- PostgreSQL (`psycopg`) and optional MySQL (`mysqlclient`)
 - Playwright
 
 Attribution is applied in two places:
@@ -738,9 +799,11 @@ Attribution is applied in two places:
 
 ### Backend/API
 
-- Node.js
-- Express 5
-- SQLite3
+- Python 3 and Django 5
+- Django ORM, migrations, and admin
+- PostgreSQL (recommended) or MySQL/MariaDB
+- SQLite fallback for local development
+- Node.js and Express 5 (compatibility API)
 - body-parser
 - cors
 - dotenv
